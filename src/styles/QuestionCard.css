@@ -1,0 +1,303 @@
+/* ==========================================
+   QuestionCard - Modern Professional Design
+   ========================================== */
+
+.question-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+  position: relative;
+  overflow: hidden;
+}
+
+.question-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+/* ==========================================
+   Question Text
+   ========================================== */
+
+.question-text {
+  margin-bottom: 32px;
+}
+
+.question-text h3 {
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.question-text h3::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+.question-text p {
+  font-size: 18px;
+  color: var(--dark);
+  line-height: 1.8;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ==========================================
+   Image Indicator
+   ========================================== */
+
+.image-indicator {
+  background: linear-gradient(135deg, var(--warning-light) 0%, #FEF9E7 100%);
+  border-left: 4px solid var(--warning);
+  padding: 16px 20px;
+  margin-top: 20px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 14px;
+  color: #92400E;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.image-indicator::before {
+  content: "📷";
+  font-size: 20px;
+}
+
+/* ==========================================
+   Options List
+   ========================================== */
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  padding: 18px 20px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--white);
+  position: relative;
+}
+
+.option:hover {
+  border-color: var(--secondary);
+  background: var(--gray-100);
+  transform: translateX(4px);
+}
+
+.option input {
+  margin-right: 16px;
+  margin-top: 3px;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.option.selected {
+  border-color: var(--secondary);
+  background: linear-gradient(135deg, rgba(0, 103, 177, 0.05) 0%, rgba(26, 143, 227, 0.08) 100%);
+  box-shadow: 0 0 0 3px rgba(0, 103, 177, 0.1);
+}
+
+.option.selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--secondary);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.option.correct {
+  border-color: var(--success) !important;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.12) 100%) !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15) !important;
+}
+
+.option.correct::before {
+  background: var(--success) !important;
+}
+
+.option.incorrect {
+  border-color: var(--error) !important;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(239, 68, 68, 0.12) 100%) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+.option.incorrect::before {
+  background: var(--error) !important;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 15px;
+  color: var(--dark);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.correct-icon {
+  color: var(--success);
+  font-weight: bold;
+  margin-left: 16px;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--success-light);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.incorrect-icon {
+  color: var(--error);
+  font-weight: bold;
+  margin-left: 16px;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--error-light);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   Learning Actions
+   ========================================== */
+
+.learning-actions {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 2px solid var(--gray-100);
+}
+
+.learning-actions .btn {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.learning-actions .btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   Answer Revealed
+   ========================================== */
+
+.answer-revealed {
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.correct-answer {
+  background: linear-gradient(135deg, var(--success-light) 0%, #ECFDF5 100%);
+  border-left: 4px solid var(--success);
+  padding: 16px 20px;
+  margin: 0 0 20px 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: #065F46;
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.explanation {
+  background: var(--gray-100);
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--secondary);
+}
+
+.explanation h4 {
+  margin: 0 0 10px 0;
+  color: var(--secondary);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.explanation p {
+  margin: 0;
+  color: var(--gray-700);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   Responsive Design
+   ========================================== */
+
+@media (max-width: 768px) {
+  .question-card {
+    padding: 24px;
+  }
+
+  .question-text p {
+    font-size: 16px;
+  }
+
+  .option {
+    padding: 14px 16px;
+  }
+
+  .option-text {
+    font-size: 14px;
+  }
+
+  .correct-icon,
+  .incorrect-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+    margin-left: 12px;
+  }
+}
